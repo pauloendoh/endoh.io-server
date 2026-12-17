@@ -9,16 +9,15 @@ export const TagRepository = dataSource.getRepository(Tag).extend({
   async getAllTagsFromUser(user: User): Promise<Tag[]> {
     return TagRepository.createQueryBuilder("tag")
       .where({ user })
-      .leftJoinAndSelect("tag.resources", "resources")
+      .loadRelationCountAndMap("tag.resourcesCount", "tag.resources")
       .orderBy("tag.createdAt", "ASC")
       .getMany()
   },
 
-  async getFullTagFromUser(tagId: number, userId: number) {
+  async findTagWithCount(tagId: number, userId: number) {
     return TagRepository.createQueryBuilder("tag")
       .where({ id: tagId, userId })
-      .leftJoinAndSelect("tag.resources", "resources")
-      .orderBy("tag.createdAt", "ASC")
+      .loadRelationCountAndMap("tag.resourcesCount", "tag.resources")
       .getOne()
   },
 

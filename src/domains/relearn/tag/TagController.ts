@@ -71,9 +71,7 @@ export class TagController {
 
     found.lastOpenedAt = new Date().toISOString()
     const saved = await this.tagRepo.save(found)
-    const savedFull = await this.tagRepo.getFullTagFromUser(saved.id, user.id)
-
-    return savedFull
+    return this.tagService.findTagWithCount(saved.id, user.id)
   }
 
   @Get("/playground/all-public-tags")

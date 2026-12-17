@@ -36,6 +36,9 @@ export class Tag {
   @OneToMany((type) => Resource, (resource) => resource.tag)
   resources: Resource[]
 
+  // Not a column: filled by loadRelationCountAndMap in TagRepository
+  resourcesCount?: number
+
   @OneToMany((type) => Skill, (skill) => skill.tag)
   skills: Skill[]
 
