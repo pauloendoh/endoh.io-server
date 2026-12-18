@@ -41,7 +41,7 @@ export const questionRouter: RouterImplementation<typeof questionContract> = {
 
       const question = req.query.question
       const completion = await openAi.chat.completions.create({
-        model: "gpt-3.5-turbo",
+        model: "gpt-5.4-mini",
         messages: [
           {
             role: "system",
